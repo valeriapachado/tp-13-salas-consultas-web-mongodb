@@ -1,0 +1,693 @@
+{
+  "info": {
+    "name": "TP 13 - Reservas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "id",
+      "value": "PEGAR_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Consultas validas",
+      "item": [
+        {
+          "name": "Sin params",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "q=ana",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=ana",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ana"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "q=ana + sala=Sala Norte",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=ana&sala=Sala%20Norte",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ana"
+                },
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "personas-asc pagina 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=ana&sala=Sala%20Norte&orden=personas-asc&limite=2&pagina=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ana"
+                },
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "orden",
+                  "value": "personas-asc"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                },
+                {
+                  "key": "pagina",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "personas-asc pagina 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=ana&sala=Sala%20Norte&orden=personas-asc&limite=2&pagina=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ana"
+                },
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "orden",
+                  "value": "personas-asc"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                },
+                {
+                  "key": "pagina",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "q=A+B (literal)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=A%2BB",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "A+B"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "q=[ (literal)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=[",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "["
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "q=.* (literal)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=.*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ".*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sin coincidencias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=ZZZsincoincidencias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ZZZsincoincidencias"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Fuera de rango",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=ana&sala=Sala%20Norte&pagina=3&limite=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ana"
+                },
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "pagina",
+                  "value": "3"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "q y sala vacios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=&sala=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                },
+                {
+                  "key": "sala",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "sala=Inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?sala=Inexistente",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Inexistente"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Errores (API 400)",
+      "item": [
+        {
+          "name": "pagina=0",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?pagina=0",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "pagina=1.5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?pagina=1.5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "1.5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "limite=21",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?limite=21",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "21"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "orden inventado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?orden=inventado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "orden",
+                  "value": "inventado"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "orden vacio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?orden=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "orden",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "q repetido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?q=ana&q=bruno",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ana"
+                },
+                {
+                  "key": "q",
+                  "value": "bruno"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "campo desconocido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/consulta?campo=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "consulta"
+              ],
+              "query": [
+                {
+                  "key": "campo",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Web equivalente",
+      "item": [
+        {
+          "name": "Web sin criterios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reservas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "Web q=ana + Sala Norte + personas-asc",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reservas?q=ana&sala=Sala%20Norte&orden=personas-asc&limite=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ana"
+                },
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "orden",
+                  "value": "personas-asc"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Web pagina 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reservas?q=ana&sala=Sala%20Norte&orden=personas-asc&limite=2&pagina=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ana"
+                },
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "orden",
+                  "value": "personas-asc"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                },
+                {
+                  "key": "pagina",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Web pagina=0 (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reservas?pagina=0",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Heredados",
+      "item": [
+        {
+          "name": "GET /api/reservas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /api/reservas/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/{{id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{id}}"
+              ],
+              "query": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

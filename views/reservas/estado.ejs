@@ -1,0 +1,21 @@
+<h2>Cambiar Estado de la Reserva #<%= id %></h2>
+
+<% if (error) { %>
+  <div class="alert" role="alert">
+    <p><%= error %></p>
+  </div>
+<% } %>
+
+<form action="/reservas/<%= id %>/estado" method="POST" style="margin-top: 1.5rem;">
+  <div class="form-group">
+    <label for="estado">Estado:</label>
+    <select id="estado" name="estado">
+      <% estadosPermitidos.forEach(e => { %>
+        <option value="<%= e %>" <%= valores.estado === e ? 'selected' : '' %>><%= e %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <button type="submit" class="btn">Guardar estado</button>
+  <a href="/reservas/<%= id %>" style="margin-left: 1rem;">Cancelar</a>
+</form>

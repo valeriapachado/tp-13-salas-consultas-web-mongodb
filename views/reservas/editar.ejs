@@ -1,0 +1,61 @@
+<h2>Editar Reserva #<%= id %></h2>
+
+<% if (error) { %>
+  <div class="alert" role="alert">
+    <p><%= error %></p>
+  </div>
+<% } %>
+
+<form action="/reservas/<%= id %>/editar" method="POST" style="margin-top: 1.5rem;">
+  <div class="form-group">
+    <label for="estudiante">Nombre del Estudiante:</label>
+    <input type="text" id="estudiante" name="estudiante" value="<%= valores.estudiante %>">
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email de Contacto:</label>
+    <input type="text" id="email" name="email" value="<%= valores.email %>">
+  </div>
+
+  <div class="form-group">
+    <label for="sala">Sala de Estudio:</label>
+    <select id="sala" name="sala">
+      <option value="">-- Seleccionar Sala --</option>
+      <% salasPermitidas.forEach(s => { %>
+        <option value="<%= s %>" <%= valores.sala === s ? 'selected' : '' %>><%= s %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha" name="fecha" value="<%= valores.fecha %>">
+  </div>
+
+  <div class="form-group">
+    <label for="turno">Turno:</label>
+    <select id="turno" name="turno">
+      <option value="">-- Seleccionar Turno --</option>
+      <% turnosPermitidos.forEach(t => { %>
+        <option value="<%= t %>" <%= valores.turno === t ? 'selected' : '' %>><%= t %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="personas">Cantidad de Personas (1 a 6):</label>
+    <input type="number" id="personas" name="personas" value="<%= valores.personas %>">
+  </div>
+
+  <div class="form-group">
+    <label for="estado">Estado:</label>
+    <select id="estado" name="estado">
+      <% estadosPermitidos.forEach(e => { %>
+        <option value="<%= e %>" <%= valores.estado === e ? 'selected' : '' %>><%= e %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <button type="submit" class="btn">Guardar cambios</button>
+  <a href="/reservas/<%= id %>" style="margin-left: 1rem;">Cancelar</a>
+</form>
